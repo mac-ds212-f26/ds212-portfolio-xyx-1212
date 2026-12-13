@@ -296,17 +296,6 @@
     ]
   },
   {
-    "objectID": "pcl/pcl.html#mid-conference-interview",
-    "href": "pcl/pcl.html#mid-conference-interview",
-    "title": "Pre-Class Learning",
-    "section": "9/25 — Mid-Conference Interview",
-    "text": "9/25 — Mid-Conference Interview\n\nBring\n\nportfolio\nICA\nhomework\nTidyTuesday\nPCL\ngrowth tracker\nexam mind map\n\n\n\nTalk about\n\nprogress\nconfusion / bugs\nGitHub workflow\nnext goals\nmidterm letter grade",
-    "crumbs": [
-      "Pre-Class Learnings",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pre-Class Learning</span>"
-    ]
-  },
-  {
     "objectID": "pcl/pcl.html#advanced-wrangling-i-continued",
     "href": "pcl/pcl.html#advanced-wrangling-i-continued",
     "title": "Pre-Class Learning",
@@ -499,17 +488,6 @@
     "title": "Pre-Class Learning",
     "section": "11/11 — Interactive Viz",
     "text": "11/11 — Interactive Viz\n\nWhen useful\n\nusers explore more details\nhover / click / zoom / pan\nfilters and selections\nconnected views\nstart with a clear default view\nshow the main finding up front\nuseful when choices help answer questions\nnot useful if static graph already tells story\ntoo much interaction = overload\n\n\n\nShiny\n\ninteractive app made with R\nui = layout + inputs/outputs\nserver = reactions + calculations\nshinyApp(ui, server) = run app\ninput changes → server recalculates → output updates\n\nui &lt;- fluidPage(\n  selectInput(\"city\", \"City\", choices),\n  plotOutput(\"plot\")\n)\n\nserver &lt;- function(input, output) {\n  output$plot &lt;- renderPlot({\n    # graph using input$city\n  })\n}\n\noutput/input names must match\ninput$city → current choice\nrenderPlot() → builds the plot when inputs change\nplotly can make ggplot interactive\npublish using shinyapps.io\n\nCourse lesson",
-    "crumbs": [
-      "Pre-Class Learnings",
-      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pre-Class Learning</span>"
-    ]
-  },
-  {
-    "objectID": "pcl/pcl.html#quality-control",
-    "href": "pcl/pcl.html#quality-control",
-    "title": "Pre-Class Learning",
-    "section": "11/16 — Quality Control",
-    "text": "11/16 — Quality Control\n\nCode quality\n\nDRY = do not copy/paste repeated code\nrepeated task → small function\nreadable code + useful comments\nclear and consistent names\none function = one small job\ntest normal + weird edge cases\nrelative paths → reproducible\nbench::mark() → time + memory\n\n\n\nData quality\n\nalways keep raw data unchanged\ncheck missing values after parsing\nconfirm date format/order\ntest regex on examples\nchoose correct join type\njoin keys must mean same thing + same format\npredict row count before join\nanti_join() → unmatched rows\ncheck duplicates before merge\ncheck variable names/types after merge\nfinal sanity check: summarize + visualize\n\nCourse lesson",
     "crumbs": [
       "Pre-Class Learnings",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Pre-Class Learning</span>"

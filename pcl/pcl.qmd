@@ -226,28 +226,6 @@ short vector → repeated
 
 ------------------------------------------------------------------------
 
-## 9/25 — Mid-Conference Interview
-
-### Bring
-
-- portfolio
-- ICA
-- homework
-- TidyTuesday
-- PCL
-- growth tracker
-- exam mind map
-
-### Talk about
-
-- progress
-- confusion / bugs
-- GitHub workflow
-- next goals
-- midterm letter grade
-
-------------------------------------------------------------------------
-
 ## 9/28 — Advanced Wrangling I Continued
 
 ### Numbers
@@ -965,34 +943,3 @@ server <- function(input, output) {
 - publish using shinyapps.io
 
 [Course lesson](https://hash-mac.github.io/ds212site-f26/activities/18-interactive-viz.html)
-
-------------------------------------------------------------------------
-
-## 11/16 — Quality Control
-
-### Code quality
-
-- DRY = do not copy/paste repeated code
-- repeated task → small function
-- readable code + useful comments
-- clear and consistent names
-- one function = one small job
-- test normal + weird edge cases
-- relative paths → reproducible
-- `bench::mark()` → time + memory
-
-### Data quality
-
-- always keep raw data unchanged
-- check missing values after parsing
-- confirm date format/order
-- test regex on examples
-- choose correct join type
-- join keys must mean same thing + same format
-- predict row count before join
-- `anti_join()` → unmatched rows
-- check duplicates before merge
-- check variable names/types after merge
-- final sanity check: summarize + visualize
-
-[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/19-code-data-quality.html)
