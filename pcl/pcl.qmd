@@ -572,3 +572,506 @@ data |>
 - loop when steps repeat and no ready function
 
 [Course lesson](https://hash-mac.github.io/ds212site-f26/activities/11-iteration-1.html)
+
+------------------------------------------------------------------------
+
+## 10/14 — Iteration I 2/2
+
+### `across()`
+
+- repeat over columns
+- `.cols` = which columns
+- `.fns` = what function
+- `where(is.numeric)`
+- several functions → named list
+
+``` r
+data |>
+  summarize(across(
+    where(is.numeric),
+    list(mean = mean, median = median)
+  ))
+```
+
+### Anonymous function
+
+- quick / throwaway function
+- no saved name
+- `function(x) ...`
+- `\(x) ...`
+- in tidyverse: `~ mean(.x, na.rm = TRUE)`
+
+### Repeated models
+
+- choices → function arguments
+- `crossing()` → combinations
+- loop over combinations
+- same model process, different settings
+- save results first
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/11-iteration-1.html)
+
+------------------------------------------------------------------------
+
+## 10/19 — Iteration II 1/2
+
+### `purrr::map()`
+
+- same function on every element
+- saves output
+- `map()` → list
+- `map_chr()` → character vector
+- `map_dbl()` → double vector
+- `map_lgl()` → logical vector
+- `map_dfr()` → rows in data frame
+
+``` r
+map(data_list, function_name)
+map(data_list, \(x) mean(x, na.rm = TRUE))
+```
+
+### Lists
+
+- data frame = named list of columns
+- `map(df, class)` → class of each column
+- different output lengths → use list
+- `keep()` → keep matching elements
+- `reduce()` → combine to one result
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/12-iteration-2.html)
+
+------------------------------------------------------------------------
+
+## 10/21 — Iteration II 2/2
+
+### More inputs
+
+- `map()` → one changing input
+- `map2()` → two changing inputs
+- `pmap()` → many changing inputs
+- `pmap()` often iterates over data-frame rows
+- argument names should match function names
+
+``` r
+pmap(argument_table, function_name)
+```
+
+### Output vs action
+
+- need result → `map*()`
+- side effect only → `walk*()`
+- side effects: print / save / write file
+- `walk()` → one input
+- `walk2()` → two inputs
+- `pwalk()` → many inputs
+
+### Nested data
+
+- `group_by()` + `nest()` → data-frame list-column
+- `split()` → named list
+- `pluck()` / `[[ ]]` → pull element
+- `map(data, ~ lm(..., data = .x))` → one model per group
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/12-iteration-2.html)
+
+------------------------------------------------------------------------
+
+## 10/23 — APIs I
+
+### JSON
+
+- common API data format
+- easy for people + computers to read
+- `{ }` = object / key-value pairs
+- `[ ]` = array / ordered values
+- keys + strings use double quotes
+- values can be string, number, logical, array, object
+
+``` r
+library(jsonlite)
+fromJSON(json)
+```
+
+### JSON to R
+
+- JSON object → named list
+- JSON array of similar objects → maybe data frame
+- nested JSON → nested lists
+- `simplifyVector = FALSE` keeps list structure
+- `simplifyVector = TRUE` tries to simplify
+
+### URLs
+
+- scheme: `https`
+- host: website/server
+- path: location of resource
+- query: parameters after `?`
+- parameters separated by `&`
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/13-apis.html)
+
+------------------------------------------------------------------------
+
+## 10/26 — APIs II 1/2
+
+### API idea
+
+- software asks another application for data
+- request → server → response
+- read documentation first
+- wrapper package = easier R functions for an API
+- no wrapper → build URL directly
+- API keys identify user / control limits
+- never push key to GitHub
+
+### Request URL
+
+``` r
+request(base_url) %>%
+  req_url_path_append("path") %>%
+  req_url_query(key = value) %>%
+  req_perform()
+```
+
+- endpoint = base URL + path
+- query parameters choose data
+- response may be JSON or XML
+- complex response → lists inside lists
+- inspect using `names()`, `pluck()`, `[[ ]]`
+
+``` r
+resp_body_json(response)
+resp_body_xml(response)
+```
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/14-apis-2.html)
+
+------------------------------------------------------------------------
+
+## 10/28 — APIs II 2/2
+
+### Parse the response
+
+- status code → did the request work?
+- content type → JSON or XML?
+- `resp_body_json()` → JSON as an R list
+- `simplifyVector = TRUE` → simplify compatible arrays
+- `resp_body_xml()` → XML tree
+- `xml_find_all()` → matching nodes
+- `xml_text()` → node text
+- `xml_attr()` → attribute, e.g. ID
+
+### Nested results
+
+- `names()` / `str()` → see what's inside
+- `response$meta$hits` → number of search matches
+- `response$docs` → article records
+- `map_chr()` → pull one text field per article
+- one page of results ≠ every result
+- save a copy of the response for later
+
+[API lesson](https://hash-mac.github.io/ds212site-f26/activities/14-apis-2.html) · [jsonlite REST APIs](https://cran.r-project.org/web/packages/jsonlite/vignettes/json-apis.html)
+
+------------------------------------------------------------------------
+
+## 10/30 — Web Scraping
+
+### Before scraping
+
+- use API if one exists
+- check `robots.txt`
+- follow disallow / crawl delay
+- do not overload website
+- website HTML can change → selectors can break
+
+### HTML + CSS selectors
+
+- element = start tag + content + end tag
+- attribute inside start tag
+- `p` → all paragraph tags
+- `.title` → class called title
+- `#title` → id called title
+- `p.important` → important paragraphs
+- `div p` → paragraphs inside a div
+- check matches before extracting
+
+### `rvest`
+
+``` r
+page <- read_html(url)
+
+page %>%
+  html_elements(".title") %>%
+  html_text2()
+```
+
+- `html_elements()` → all matches
+- `html_element()` → first match
+- `html_text2()` → text
+- `html_attr("href")` → attribute
+- many pages → function + loop/map
+- `Sys.sleep(1)` between requests
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/15-scraping.html)
+
+------------------------------------------------------------------------
+
+## 11/4 — Databases and SQL 1/2
+
+### Database basics
+
+- relational database = connected tables
+- rows = observations
+- columns = variables
+- primary/foreign keys connect tables
+- database can be too large for local memory
+- query only the part needed
+- DBMS = database software
+- DBI = R interface/functions
+
+``` r
+con <- DBI::dbConnect(duckdb::duckdb())
+table <- tbl(con, "table_name")
+```
+
+- `tbl()` is lazy → data not fully loaded
+- use dplyr normally
+- `show_query()` → see SQL translation
+- `collect()` → bring result into R
+
+### SQL order
+
+``` sql
+SELECT variable, COUNT(*)
+FROM table
+WHERE condition
+GROUP BY variable
+ORDER BY COUNT(*) DESC;
+```
+
+- `SELECT` → choose/create columns
+- `FROM` → table
+- `WHERE` → filter rows
+- `GROUP BY` → groups
+- `ORDER BY` → arrange
+- `JOIN ... ON` → join tables
+- SQL has different versions depending on DBMS
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/16-databases.html)
+
+------------------------------------------------------------------------
+
+## 11/6 — Databases and SQL 2/2
+
+### Summaries
+
+- `COUNT(*)` → number of rows
+- `COUNT(column)` → number of non-NULL values
+- `GROUP BY` → one summary per group
+- `WHERE` → filter rows before grouping
+- `HAVING` → filter groups after summarizing
+
+``` sql
+SELECT tag, COUNT(*) AS n
+FROM posts
+GROUP BY tag
+HAVING COUNT(*) >= 10
+ORDER BY n DESC;
+```
+
+### Joins and checks
+
+- `INNER JOIN` → matched rows
+- `LEFT JOIN` → keep every row from left table
+- `ON` → which columns match?
+- repeated keys → extra rows after joining
+- `IS NULL` → missing values
+- check the query result before downloading
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/16-databases.html) · [R4DS: Databases](https://r4ds.hadley.nz/databases.html)
+
+------------------------------------------------------------------------
+
+## 11/9 — Effective Viz
+
+### Presenting a graph
+
+- motivation: what question + why care
+- context: who / what / when / where
+- orientation: axes, color, legend
+- highlight 1–2 important points
+- big picture takeaway
+- make comparisons easy
+
+### Improve graphs
+
+- high data density
+- clear + meaningful labels
+- useful reference lines
+- highlight important part
+- small multiples if useful
+- meaningful order
+- title = what graph shows
+- subtitle = takeaway
+- caption = author/date/source
+- use a palette readable with color-vision differences
+- line up labels with what they describe
+- remove a legend or axis only if the information is already clear
+- everything added should have a reason
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/17-present-viz.html)
+
+------------------------------------------------------------------------
+
+## 11/11 — Interactive Viz
+
+### When useful
+
+- users explore more details
+- hover / click / zoom / pan
+- filters and selections
+- connected views
+- start with a clear default view
+- show the main finding up front
+- useful when choices help answer questions
+- not useful if static graph already tells story
+- too much interaction = overload
+
+### Shiny
+
+- interactive app made with R
+- `ui` = layout + inputs/outputs
+- `server` = reactions + calculations
+- `shinyApp(ui, server)` = run app
+- input changes → server recalculates → output updates
+
+``` r
+ui <- fluidPage(
+  selectInput("city", "City", choices),
+  plotOutput("plot")
+)
+
+server <- function(input, output) {
+  output$plot <- renderPlot({
+    # graph using input$city
+  })
+}
+```
+
+- output/input names must match
+- `input$city` → current choice
+- `renderPlot()` → builds the plot when inputs change
+- `plotly` can make ggplot interactive
+- publish using shinyapps.io
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/18-interactive-viz.html)
+
+------------------------------------------------------------------------
+
+## 11/16 — Quality Control
+
+### Code quality
+
+- DRY = do not copy/paste repeated code
+- repeated task → small function
+- readable code + useful comments
+- clear and consistent names
+- one function = one small job
+- test normal + weird edge cases
+- relative paths → reproducible
+- `bench::mark()` → time + memory
+
+### Data quality
+
+- always keep raw data unchanged
+- check missing values after parsing
+- confirm date format/order
+- test regex on examples
+- choose correct join type
+- join keys must mean same thing + same format
+- predict row count before join
+- `anti_join()` → unmatched rows
+- check duplicates before merge
+- check variable names/types after merge
+- final sanity check: summarize + visualize
+
+[Course lesson](https://hash-mac.github.io/ds212site-f26/activities/19-code-data-quality.html)
+
+------------------------------------------------------------------------
+
+## 11/18 — Project Workday
+
+### EDA
+
+- one row = one country or territory in one year
+- check which years and variables are available
+- look for missing regime labels and repeated country-years
+- make a quick plot before deciding on the final one
+
+------------------------------------------------------------------------
+
+## 11/30 — Project Workday
+
+### Pick a comparison
+
+- same two years across the slides
+- count countries → each place gets one vote
+- count population → bigger places contribute more
+- use the same set of places for both bars within each year
+
+------------------------------------------------------------------------
+
+## 12/2 — PM5 Progress Presentations 1/2
+
+### Walk through the chart
+
+- start with the question
+- explain what each bar counts
+- point out one change across years
+- use the map to show where the patterns appear
+
+------------------------------------------------------------------------
+
+## 12/4 — PM5 Progress Presentations 2/2
+
+### Check the slide
+
+- one takeaway in the heading
+- use the same dates in text, chart, and map
+- check numbers at slide size
+- consistent regime colors across visuals
+
+------------------------------------------------------------------------
+
+## 12/7 — Project Workday
+
+### Report draft
+
+- explain the denominator for each bar
+- use “share of people living under each regime”
+- compare country shares with population shares
+- check sources and captions
+
+------------------------------------------------------------------------
+
+## 12/9 — PM6 Practice Presentations 1/2
+
+### Limitations
+
+- colonial rule → who actually governed a territory?
+- changing borders → which places and people get grouped together?
+- different coverage in 1950 and 2000
+- two snapshots → changes between those dates may be missed
+
+------------------------------------------------------------------------
+
+## 12/11 — PM6 Practice Presentations 2/2
+
+### Final edits
+
+- match the map and bar-chart colors
+- check text contrast and label size
+- save figure, code, and data together
+- check the exported version before sharing
+
+[Project milestones](https://hash-mac.github.io/ds212site-f26/project/overview.html)
