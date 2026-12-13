@@ -1,0 +1,51 @@
+---
+title: "Definite Articles in Grambank"
+format: html
+---
+
+## Question
+
+How common are definite or specific articles in different parts of the world?
+
+## Data
+
+[Grambank](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-11-03) records grammatical features for languages around the world. I used feature GB020 and kept languages with a known answer and region. A value of 1 means a language has a marker like a definite article.
+
+```{r}
+#| message: false
+library(tidyverse)
+
+base_url <- "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-11-03/"
+languages <- read_csv(paste0(base_url, "grambank_languages.csv"))
+features <- read_csv(paste0(base_url, "grambank_values.csv"))
+```
+
+## Visualization
+
+```{r}
+#| fig-alt: "Horizontal bars show the share of languages coded as having definite or specific articles. North America has the highest share, at 53%, and Australia has the lowest, at 15%."
+
+by_region <- features %>%
+  filter(parameter_id == "GB020", value %in% c(0, 1)) %>%
+  inner_join(languages, by = "language_id") %>%
+  filter(!is.na(macroarea)) %>%
+  group_by(macroarea) %>%
+  summarize(n = n(), share = mean(value == 1)) %>%
+  mutate(region = paste0(macroarea, " (n = ", n, ")"))
+
+ggplot(by_region, aes(x = share, y = reorder(region, share))) +
+  geom_col(fill = "#35708F") +
+  geom_text(aes(label = scales::percent(share, accuracy = 1)), hjust = -0.15) +
+  scale_x_continuous(labels = scales::label_percent(), limits = c(0, 0.63)) +
+  labs(
+    title = "Definite or specific articles by region",
+    subtitle = "Grambank recorded them in 53% of sampled North American languages
+and 15% of sampled Australian languages.",
+    x = "Share of languages with the feature",
+    y = NULL,
+    caption = "Source: Grambank | TidyTuesday 2026-11-03"
+  ) +
+  theme_classic()
+```
+
+The sample includes 216 North American languages and 113 Australian languages. These percentages describe the languages with known values in Grambank.

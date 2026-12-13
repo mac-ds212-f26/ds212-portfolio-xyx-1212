@@ -72,7 +72,7 @@ The main message is that 2015 was unusually warm compared with typical temperatu
 - What specific variables (from the data codebook) underlie the visualization?
 - How do these variables map to aesthetics of the visual elements, eg, position, size, shape, and color of glyphs?
 
-temperature range
+Each date is positioned along the x-axis. The ends of each vertical line represent the low and high temperatures. Color separates the observed temperatures from the normal and record ranges.
 
 
 ## Exercise 2
@@ -282,7 +282,34 @@ Create a precipitation plot that looks like the following.  Note that
 
 
 ```{r weather_plot_precip}
+#| fig-alt: "Monthly cumulative precipitation at SFO in 2011. March had the highest monthly total at 5.7 inches. Triangles mark record precipitation days."
 
+month_ends <- weather %>%
+  group_by(Month) %>%
+  slice_max(dateInYear, n = 1, with_ties = FALSE)
+
+rain_records <- weather %>%
+  filter(RecordP)
+
+ggplot(weather, aes(x = dateInYear, y = CulmPrec, group = Month)) +
+  geom_area(fill = "#ebeae2", stat = "identity", position = "identity") +
+  geom_line(color = "#32a3d8") +
+  geom_point(
+    data = rain_records,
+    aes(y = CulmPrec + 0.28),
+    shape = 25, fill = "black", size = 2
+  ) +
+  geom_text(
+    data = month_ends,
+    aes(label = round(CulmPrec, 2)),
+    hjust = 1, vjust = -0.35, size = 3
+  ) +
+  labs(
+    title = "Precipitation at SFO in 2011",
+    x = "Day of year",
+    y = "Monthly cumulative precipitation (inches)"
+  ) +
+  theme_classic()
 ```
 ## Done!
 

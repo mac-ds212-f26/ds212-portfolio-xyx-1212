@@ -399,6 +399,16 @@ cookieconsent.run({
   <a href="../tt/2026-10-27.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">IKEA Names and Swedish Places</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tt/2026-11-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Definite Articles in Grambank</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tt/2026-11-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Evidence Behind Fictional Power Rankings</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -531,6 +541,21 @@ cookieconsent.run({
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../ica/14-apis-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">14 APIs II</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/15-scraping.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">15 Web Scraping</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/16-databases.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">16 Databases and SQL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ica/18-interactive-viz.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">18 Interactive Viz</span></a>
   </div>
 </li>
       </ul>
@@ -761,8 +786,8 @@ cookieconsent.run({
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-label="1"></a><span class="fu">str_view</span>(string1, <span class="at">html =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div class="str_view html-widget html-fill-item" id="htmlwidget-52f2f953a0bc6b784e3d" style="width:960px;height:100%;"></div>
-<script type="application/json" data-for="htmlwidget-52f2f953a0bc6b784e3d">{"x":{"html":"<ul>\n  <li><pre>Record temp:<span class='special'>\t<\/span>102<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
+<div class="str_view html-widget html-fill-item" id="htmlwidget-eaad70e7d7b3d0ae93b2" style="width:960px;height:100%;"></div>
+<script type="application/json" data-for="htmlwidget-eaad70e7d7b3d0ae93b2">{"x":{"html":"<ul>\n  <li><pre>Record temp:<span class='special'>\t<\/span>102<\/pre><\/li>\n<\/ul>"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section><section id="combine" class="level3"><h3 class="anchored" data-anchor-id="combine">Combine</h3>
@@ -936,32 +961,32 @@ cookieconsent.run({
 <span id="cb62-2"><a href="#cb62-2" aria-label="2"></a><span class="fu">data</span>(fruit)</span>
 <span id="cb62-3"><a href="#cb62-3" aria-label="3"></a><span class="fu">sample</span>(fruit, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code> [1] "peach"       "ugli fruit"  "bell pepper" "redcurrant"  "cranberry"  
- [6] "olive"       "jambul"      "breadfruit"  "loquat"      "kumquat"    </code></pre>
+<pre><code> [1] "cloudberry"   "bell pepper"  "mulberry"     "tangerine"    "breadfruit"  
+ [6] "pomelo"       "peach"        "passionfruit" "quince"       "feijoa"      </code></pre>
 </div>
 </div>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-label="1"></a><span class="fu">data</span>(words)</span>
 <span id="cb64-2"><a href="#cb64-2" aria-label="2"></a><span class="fu">sample</span>(words, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code> [1] "economy"  "police"   "guess"    "strategy" "such"     "can"     
- [7] "clothe"   "seven"    "world"    "sick"    </code></pre>
+<pre><code> [1] "date"    "hall"    "hear"    "english" "page"    "self"    "tea"    
+ [8] "suppose" "be"      "word"   </code></pre>
 </div>
 </div>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-label="1"></a><span class="fu">data</span>(sentences)</span>
 <span id="cb66-2"><a href="#cb66-2" aria-label="2"></a><span class="fu">sample</span>(sentences, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code> [1] "She blushed when he gave her a white orchid."    
- [2] "What joy there is in living."                    
- [3] "Press the pants and sew a button on the vest."   
- [4] "Steam hissed from the broken valve."             
- [5] "A steep trail is painful for our feet."          
- [6] "A cruise in warm waters in a sleek yacht is fun."
- [7] "The team with the best timing looks good."       
- [8] "We don't get much money but we have fun."        
- [9] "Corn cobs can be used to kindle a fire."         
-[10] "The leaf drifts along with a slow spin."         </code></pre>
+<pre><code> [1] "The fruit of a fig tree is apple shaped."         
+ [2] "Cars and busses stalled in snow drifts."          
+ [3] "The desk was firm on the shaky floor."            
+ [4] "The friendly gang left the drug store."           
+ [5] "A small creek cut across the field."              
+ [6] "The lobes of her ears were pierced to hold rings."
+ [7] "Most of the news is easy for us to hear."         
+ [8] "It caught its hind paw in a rusty trap."          
+ [9] "He knew the skill of the great young actress."    
+[10] "It is a band of steel three inches wide."         </code></pre>
 </div>
 </div>
 <p>We can use <code>str_view()</code> with the <code>pattern</code> argument to see what parts of a string match the regex supplied in the <code>pattern</code> argument. (Matches are enclosed in <code>&lt;&gt;</code>.)</p>

@@ -1,0 +1,57 @@
+---
+title: "Evidence Behind Fictional Power Rankings"
+format: html
+---
+
+## Question
+
+How do the most-cited fictional franchises differ in the kinds of evidence behind their character rankings?
+
+## Data
+
+The [TidyTuesday dataset](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-11-10) comes from CitedFeats. Evidence can be shown directly, stated, or inferred from comparisons with other characters. I used entries marked eligible for ranking.
+
+```{r}
+#| message: false
+library(tidyverse)
+
+rankings <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-11-10/fiction_rankings.csv"
+)
+```
+
+## Visualization
+
+```{r}
+#| fig-alt: "Stacked bars show the types of evidence for the six franchises with the most citations. Westeros has the longest bar, with 161 shown and 129 stated citations."
+
+evidence <- rankings %>%
+  filter(eligible) %>%
+  group_by(franchise) %>%
+  summarize(
+    total = sum(citations),
+    Shown = sum(shown),
+    Stated = sum(stated),
+    Scaled = sum(scaled)
+  ) %>%
+  slice_max(total, n = 6, with_ties = FALSE) %>%
+  pivot_longer(Shown:Scaled, names_to = "type", values_to = "count")
+
+ggplot(evidence, aes(x = count, y = reorder(franchise, total), fill = type)) +
+  geom_col() +
+  scale_fill_manual(
+    values = c(Shown = "#287D8E", Stated = "#D89834", Scaled = "#78558C"),
+    breaks = c("Shown", "Stated", "Scaled")
+  ) +
+  labs(
+    title = "Evidence behind fictional power rankings",
+    subtitle = "Westeros had the most citations, with 161 shown and 129 stated.",
+    x = "Number of citations",
+    y = NULL,
+    fill = "Evidence type",
+    caption = "Source: CitedFeats | TidyTuesday 2026-11-10"
+  ) +
+  theme_classic()
+```
+
+Directly shown evidence was the largest category in each of the six franchises. The counts measure how much evidence the dataset records for each franchise.

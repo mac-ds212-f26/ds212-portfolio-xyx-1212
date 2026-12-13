@@ -74,6 +74,8 @@ book:
       - tt/2026-10-06.qmd
       - tt/2026-10-20.qmd
       - tt/2026-10-27.qmd
+      - tt/2026-11-03.qmd
+      - tt/2026-11-10.qmd
 
     - part: "Homework 02"
       chapters:
@@ -104,6 +106,9 @@ book:
       - ica/11-iteration-1.qmd
       - ica/12-iteration-2.qmd
       - ica/14-apis-2.qmd
+      - ica/15-scraping.qmd
+      - ica/16-databases.qmd
+      - ica/18-interactive-viz.qmd
 
     - part: "Extras"
       chapters:
