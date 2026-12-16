@@ -1,5 +1,81 @@
 ---
 title: "Personal Visualization Journey"
+format: html
 ---
 
-Add content here
+## Question
+
+How does the amount and type of homework I do change during the week?
+
+## Data
+
+I recorded the amount of time I spent on homework for each course. On Monday, I forgot to clock out after a one-hour class period, so that hour is included in the four-hour Monday total.
+
+```{r}
+#| message: false
+
+library(tidyverse)
+
+homework <- read_csv("homework_time.csv", show_col_types = FALSE)
+
+homework <- homework %>%
+  mutate(day = factor(day,
+    levels = c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+  ))
+```
+
+## Initial visualization
+
+```{r}
+pvj_plot <- ggplot(homework, aes(x = day, y = homework_hours, fill = course)) +
+  geom_col() +
+  labs(
+    title = "Most of my homework happens early in the week",
+    subtitle = "Time spent on homework by day and course",
+    x = NULL,
+    y = "Homework time (hours)",
+    fill = "Course",
+    caption = "One week of personally recorded data"
+  ) +
+  theme_classic()
+
+pvj_plot
+
+ggsave("Xingyuan-Xu-PVJ-Initial.png", pvj_plot, width = 8, height = 5)
+```
+
+Monday has the most homework time, followed by Tuesday and Wednesday. I spend much less time on homework later in the week.
+
+## Revision
+
+For the revision, Doreen suggested adding when the data was recorded, and Jason suggested adding the author and source. I also used a colorblind-friendly palette and added each day's total above its bar.
+
+```{r}
+daily_totals <- homework %>%
+  group_by(day) %>%
+  summarize(total = sum(homework_hours))
+
+pvj_revision <- ggplot(homework, aes(x = day, y = homework_hours, fill = course)) +
+  geom_col() +
+  geom_text(
+    data = daily_totals,
+    aes(x = day, y = total, label = paste0(total, " h")),
+    inherit.aes = FALSE,
+    vjust = -0.4
+  ) +
+   scale_fill_viridis_d() +
+  labs(
+    title = "Most of my homework happens early in the week",
+    subtitle = "Homework time by day and course, November 2–8, 2026",
+    x = NULL,
+    y = "Homework time (hours)",
+    fill = "Course",
+    caption = "Author: Ciara Xu | Source: Personal homework log"
+  ) +
+  expand_limits(y = max(daily_totals$total) + 0.4) +
+  theme_classic()
+
+pvj_revision
+
+ggsave("Ciara-Xu-PVJ-Revised.png", pvj_revision, width = 8, height = 5)
+```

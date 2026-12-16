@@ -2302,7 +2302,7 @@
     "href": "pvj/pvj-01.html",
     "title": "Personal Visualization Journey",
     "section": "",
-    "text": "Add content here",
+    "text": "Question\nHow does the amount and type of homework I do change during the week?",
     "crumbs": [
       "Personal Viz Journey",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Personal Visualization Journey</span>"
@@ -2338,7 +2338,7 @@
     "text": "Instructions\nUsing ggplot2 and other tools in R, recreate the original New York Times graphic to the greatest extent possible. Try to get as close as possible to the figure below:\nYou will need to use reference pages and documentation to discover necessary tools. For example, you may want to Google search “ggplot multiple plots”. When looking through results, check publication dates and use newer references. Some helpful resources could include R documentation, Stack Overflow, and R cheatsheets.\nRequirements\nBonus: If you’d like further practice, recreate the legend in the temperature graph that shows how the colored lines relate to record, normal, and actual highs.",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
     ]
   },
   {
@@ -2349,7 +2349,7 @@
     "text": "Temperature graph\n\nBands for the record, normal, and actual highs and lows are shown in the correct colors.\nDownward triangles point to the record high temperatures above the red band.\nText displays the record high temperatures above the triangles.\nX-axis label: 3-letter month abbreviations appear in the middle of each month.\nY-axis label: Tick marks at 0, 40, 80, and 120 only.\nVertical lines separate the months.\nTitle of “Temperature” is included.\n\n\nPrecipitation\n\nTan area and blue line reflecting the monthly cumulative precipitation is included.\nText (number) for cumulative precipitation for each month is included at the end of each month just above the blue line.\nDownward triangles point to the record precipitation days.\nVertical lines separate the months.\nTitle of “Precipitation” is included.\n\n\nOverall\n\nBoth the temperature and precipitation graphs are in one figure.\nThe temperature plot takes up more vertical space than the precipitation plot.\nThe title “SFO weather in 2011” is present.\n\n\nResource reflection\n\nAt least 1 resource is listed\nAt least 3 sentences about resources and their helpfulness in the task",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
     ]
   },
   {
@@ -2360,7 +2360,7 @@
     "text": "Setup\n\nCodelibrary(tidyverse)\nlibrary(gridExtra)\n\nweather &lt;- read_csv(\"../ica/data/processed/weather_clean.csv\", show_col_types = FALSE) %&gt;%\n  arrange(dateInYear)\n\nmonth_labels &lt;- weather %&gt;%\n  group_by(Month) %&gt;%\n  summarize(x = mean(range(dateInYear)), label = first(month_name), .groups = \"drop\")\n\nmonth_ends &lt;- weather %&gt;%\n  group_by(Month) %&gt;%\n  slice_max(dateInYear, n = 1, with_ties = FALSE) %&gt;%\n  ungroup()",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
     ]
   },
   {
@@ -2371,7 +2371,7 @@
     "text": "Visualization\n\nCodetemperature_plot &lt;- ggplot(weather, aes(x = dateInYear)) +\n geom_linerange(\n  aes(ymin = RecordLow, ymax = RecordHigh),\n  color = \"#e7d9c7\",\n  linewidth = 2) +\ngeom_linerange(\n  aes(ymin = NormalLow, ymax = NormalHigh),\n  color = \"#c8dded\",\n  linewidth = 2) +\ngeom_linerange(\n  aes(ymin = Low, ymax = High),\n  color = \"#df796c\",\n  linewidth = 2) +\n  geom_point(data = filter(weather, Record), aes(y = High + 3),\n             shape = 25, size = 2.5, fill = \"#9d302f\", color = \"#9d302f\") +\n  geom_text(data = filter(weather, Record), aes(y = High + 7, label = High),\n            size = 3, color = \"#7f2424\") +\n  geom_vline(xintercept = month_ends$dateInYear, color = \"white\", linewidth = 0.4) +\n  scale_x_continuous(breaks = month_labels$x, labels = month_labels$label) +\n  scale_y_continuous(breaks = c(0, 40, 80, 120), limits = c(0, 120)) +\n  labs(title = \"Temperature\", x = NULL, y = \"Degrees Fahrenheit\") +\n  theme_classic()\n\nprecip_plot &lt;- ggplot(weather, aes(x = dateInYear)) +\n  geom_area(aes(y = CulmPrec), fill = \"#e6d5ad\") +\n  geom_line(aes(y = CulmPrec), color = \"#1479a8\", linewidth = 0.8) +\n  geom_point(data = filter(weather, RecordP), aes(y = CulmPrec + 0.20),\n             shape = 25, size = 2.3, fill = \"#1479a8\", color = \"#1479a8\") +\n  geom_text(data = month_ends,\n            aes(y = CulmPrec + 0.22, label = sprintf(\"%.2f\", CulmPrec)),\n            size = 2.7, color = \"#1479a8\") +\n  geom_vline(xintercept = month_ends$dateInYear, color = \"white\", linewidth = 0.4) +\n  scale_x_continuous(breaks = month_labels$x, labels = month_labels$label) +\n  labs(title = \"Precipitation\", x = NULL, y = \"Inches\") +\n  theme_classic()\n\ngrid.arrange(\n  temperature_plot,\n  precip_plot,\n  ncol = 1,\n  heights = c(2.2, 1),\n  top = \"SFO weather in 2011\"\n)",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
     ]
   },
   {
@@ -2382,7 +2382,7 @@
     "text": "Resources Reflection (required)\nList the resources you used to help with this assignment then write 3-5 sentence reflection on which resources were most helpful in finishing this task.\nResources:\n\nggplot2 reference: ribbons and area plots\ngridExtra documentation\nggplot2 theme documentation\n\nReflection:\nThe ggplot2 reference was most useful for distinguishing between geom_ribbon() for temperature ranges and geom_area() for cumulative precipitation. The gridExtra documentation showed how to stack both plots and give the temperature panel more vertical space. The theme documentation helped me remove unnecessary grid lines and adjust text so that the two panels read as one graphic.",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P1 Adv Data Viz</span>"
     ]
   },
   {
@@ -2393,7 +2393,7 @@
     "text": "Instructions\nTask: Open up the New York Times article A Summer of Strikes, and scroll down to the plot titled “Union membership has fallen sharply over the past four decades (Share of the work force in a union, by industry)”.\nUsing ggplot2 and other tools in R, recreate this plot. Note that you will need to create the data underlying the plot yourself. You can create this data in R with tibble(). You can also write the data in Excel or Google Sheets and export it as a CSV file.\nRequirements:\nBonus: Additional possibilities to enhance your visualization include adjusting the default aesthetics of the arrows, aligning your plots neatly, and adding margins in order to left-align the y-axis text.",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
     ]
   },
   {
@@ -2404,7 +2404,7 @@
     "text": "Overall\n\nPanels for “All workers”, “By Sector”, and “By Industry” are shown.\nArrows showing the change from 1983 to 2022 are shown.\n\nNote: be sure that the arrows all point in the correct direction!\n\n\nThe actual percentages in 1983 and 2022 are shown as text.\nX-axis tick marks are at 0, 25, and 50.\nPlot title says “Union membership has fallen sharply over the past four decades”.\nPlot subtitle says “Share of the work force in a union, by industry”.\n\n\nResource reflection\n\nAt least 1 resource is listed\nAt least 3 sentences about resources and their helpfulness in the task",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
     ]
   },
   {
@@ -2415,7 +2415,7 @@
     "text": "Setup\n\nCodelibrary(tidyverse)\n\n\n\nCodeunion_data &lt;- tribble(\n  ~panel, ~industry, ~rate_1983, ~rate_2022,\n  \"All workers\", \"All workers\", 20.1, 10.1,\n  \"By sector\", \"Public sector\", 36.7, 33.1,\n  \"By sector\", \"Private sector\", 16.8, 6.0,\n  \"By industry\", \"Transportation and utilities\", 31.7, 15.8,\n  \"By industry\", \"Construction\", 27.5, 12.4,\n  \"By industry\", \"Manufacturing\", 27.1, 7.8,\n  \"By industry\", \"Education and health services\", 17.7, 12.6,\n  \"By industry\", \"Wholesale and retail trade\", 10.8, 4.4,\n  \"By industry\", \"Professional and business services\", 7.3, 2.4\n) |&gt;\n  mutate(\n    panel = factor(panel, levels = c(\"All workers\", \"By sector\", \"By industry\")),\n    industry = fct_inorder(industry)\n  )",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
     ]
   },
   {
@@ -2426,7 +2426,7 @@
     "text": "Visualization\n\nCodeggplot(union_data, aes(y = industry)) +\n  geom_segment(aes(x = rate_1983, xend = rate_2022, yend = industry),\n               linewidth = 0.8, color = \"#9c9c9c\",\n               arrow = arrow(length = unit(0.13, \"inches\"), type = \"closed\")) +\n  geom_point(aes(x = rate_1983), color = \"#333333\") +\n  geom_text(aes(x = rate_1983, label = paste0(rate_1983, \"%\")),\n            hjust = -0.25, size = 3.2) +\n  geom_text(aes(x = rate_2022, label = paste0(rate_2022, \"%\")),\n            hjust = 1.25, color = \"white\", size = 3.2) +\n  facet_grid(panel ~ ., scales = \"free_y\", space = \"free_y\", switch = \"y\") +\n  scale_x_continuous(breaks = c(0, 25, 50), limits = c(0, 50), position = \"top\") +\n  labs(\n    title = \"Union membership has fallen sharply over the past four decades\",\n    subtitle = \"Share of the work force in a union, by industry\",\n    x = NULL, y = NULL,\n    caption = \"Source: U.S. Bureau of Labor Statistics\"\n  ) +\n  theme_classic()",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
     ]
   },
   {
@@ -2437,7 +2437,7 @@
     "text": "Resources Reflection (required)\nList the resources you used to help with this assignment then write 3-5 sentence reflection on which resources were most helpful in finishing this task.\nResources:\n\nNew York Times, “A Summer of Strikes”\nggplot2 reference: line segments and arrows\nBureau of Labor Statistics union membership summary\n\nReflection:\nThe original New York Times graphic was the most useful design reference because it showed how arrows make the direction and size of change immediately visible. The ggplot2 documentation helped me add arrowheads to geom_segment() and control their appearance. The Bureau of Labor Statistics source was useful for checking the overall and sector percentages and understanding what the percentages represent.",
     "crumbs": [
       "Homework 02",
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW02-P2 Adv Data Viz</span>"
     ]
   },
   {
@@ -2448,7 +2448,7 @@
     "text": "Introduction\nThe following exercises will use census tract tidycensus data for Ramsey and Hennepin county and crash data (2019-2022) from the pedestrian/bike crash database for St. Paul within Ramsey county in the Twin Cities.\nRequirements:",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2459,7 +2459,7 @@
     "text": "Explore ACS and enter an addition variable to code\nDownload and Read in roads data\nEnsure both census2020 and crashes are same CRS\nCrop roads (at least to Ramsey and Hennepin counties)\nJoin crashes and census to calculate number of crashes per tract\nJoin census2020 and crashes per tract\nChoropleth map of number of crashes per tract + use of scale_fill_gradientn()\nChoropleth map coloring census tracts by a census variable + crash locations as points + scale_fill_gradientn()\nSentence Interpretation in Data Context\n2 non-map visuals of number of crashes vs census variables\nSentence Interpretation in Data Context",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2470,7 +2470,7 @@
     "text": "0 Request U.S. Census Data API Key\nIn order to retrieve data from the U.S. Census website, and API key is required. Follow the steps below to obtain yours and use it in this homework:\n\nGo to https://api.census.gov/data/key_signup.html and request an API key.\nSave the received key into a file along side this file with the name census_api_key.txt–make sure that the file contains nothing other than the key.\nOpen GitHub Desktop -&gt; right click census_api_key.txt and select Ignore file (add to .gitignore) to avoid exposing your key to others",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2481,7 +2481,7 @@
     "text": "1 Load One More Variable\nThe following code loads census data for Ramsey counties and reads in the pedestrian/bike crash data. Adjust this code to load in one additional census variable that you think might serve as useful context for crash data. To do this:\n\nLook at the documentation for get_acs() by entering ?tidycensus::get_acs in the Console.\nLook at the Searching for variables documentation from the tidycensus package. Use the function in this documentation to find one variable to add to the variables argument in the get_acs() function below.\nRename the variable that you picked to have a more descriptive name within rename().\n\n\nEnter the new variable you selected (e.g., B01003_001) here: B01002_001\nEnter the new name for that variable (e.g., population) here: medianAge\n\n\nCodelibrary(tidyverse)\nlibrary(sf)\n\n\n\nCodecensus2020 &lt;- tidycensus::get_acs(\n    year = 2020,\n    state = \"MN\",\n    geography = \"tract\",\n    variables = c(\"B01003_001\", \"B01002_001\", \"B19013_001\", \"B23006_023\", \"B25058_001\", \"B25107_001\", \"B25003_001\", \"B25003_002\", \"B25003_003\", \"B25077_001\"),\n    output = \"wide\",\n    geometry = TRUE,\n    key = readLines(\"census_api_key.txt\")\n\n) |&gt;\n    filter(word(NAME, 4) %in% c(\"Ramsey\")) |&gt;\n    mutate(\n        tract = word(NAME, 3),\n        tract = str_remove(tract, \",\"),\n        county = word(NAME, 4)\n    ) |&gt;\n    select(-NAME) |&gt;\n    rename(\n        \"population\" = \"B01003_001E\",\n        \"medianAge\" = \"B01002_001E\",\n        \"medianIncome\" = \"B19013_001E\",\n        \"bachelors\" = \"B23006_023E\",\n        \"medContractRent\" = \"B25058_001E\",\n        \"tenureTotal\" = \"B25003_001E\",\n        \"tenureOwned\" = \"B25003_002E\",\n        \"tenureRented\" = \"B25003_003E\",\n        \"medianHomeValue\"= \"B25077_001E\"\n    ) |&gt;\n    select(-contains(\"_\"))\n\ncrashes &lt;- read_csv(\"https://mac-stat.github.io/data/Crash.csv\") |&gt;\n    filter(!is.na(Latitude), !is.na(Longitude))",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2492,7 +2492,7 @@
     "text": "2 Download Shapefile\nVisit DATA.GOV and download the Shapefile Zip File (tl_2019_27_prisecroads.zip) to the data/raw folder of this homework then unzip.\nLoad in the roads shapefile using st_read(), and transform roads to have the same CRS as census2020 if necessary.\n\nCoderoads &lt;- st_read(\"data/raw/tl_2019_27_prisecroads/tl_2019_27_prisecroads.shp\", quiet = TRUE)\n\n# Check CRS of roads and transform if necessary\nroads &lt;- st_transform(roads, st_crs(census2020))",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2503,7 +2503,7 @@
     "text": "3 Transofrm to sf Object\nTransform the crashes data frame to a sf object that has point geometry using the code below.\n\nCodecrashes &lt;- st_as_sf(crashes, coords = c(\"Longitude\", \"Latitude\"), crs = \"NAD83\")",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2514,7 +2514,7 @@
     "text": "4 Check CRSs\nCheck if the CRSs are the same for census2020 and crashes using st_crs(). Transform to ensure they are exactly the same.\n\nCodest_crs(census2020) == st_crs(crashes)\n\n[1] TRUE\n\nCodecrashes &lt;- st_transform(crashes, st_crs(census2020))\nst_crs(census2020) == st_crs(crashes)\n\n[1] TRUE",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2525,7 +2525,7 @@
     "text": "5 Crop\nUse st_crop() to crop the roads and census2020 datasets to the area we are interested in (crashes in St. Paul within Ramsey County). To determine the region to crop to, you will need to use st_bbox() on a spatial data object that only pertains to St. Paul within Ramsey County.\n\nCodecrash_area &lt;- st_bbox(crashes)\nroads_sub &lt;- st_crop(roads, crash_area)\ncensus2020_sub &lt;- st_crop(census2020, crash_area)",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2536,7 +2536,7 @@
     "text": "6 Join Spatial Datasets\nJoin the crashes and census dataset together and count the number of crashes per census tract. The function st_join can join to spatial data sets according to whether the spatial geometries of the right table intersect with the spatial geometries of the left table. It matters which order you join the datasets in!\n\nCodecrashes_per_tract &lt;- st_join(crashes, census2020_sub |&gt; select(GEOID)) |&gt;\n    st_drop_geometry() |&gt; # removes geometry - makes the following calculation more efficient \n    filter(!is.na(Accident_Datetime)) |&gt;\n    count(GEOID)",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2547,7 +2547,7 @@
     "text": "7 Join Census\nJoin the census data with crashes_per_tract and then use a filter of n &gt; 0 to only keep the census tracts where crashes were recorded instead of all of Ramsey County. Again, order matters!\n\nCodecrashes_per_tract_geo &lt;- census2020_sub |&gt; # sf object with census geometry goes first\n    left_join(crashes_per_tract, by = \"GEOID\") |&gt;\n    filter(n &gt; 0)",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2558,7 +2558,7 @@
     "text": "8 Pedestrian/Bike Crashes per Census Tract\nCreate a map that shows the number of pedestrian/bike crashes per census tract. Write one sentence about the patterns you notices; interpret your findings in the data context.\n\nUse scale_fill_gradientn() to set up a meaningful color scale for the census tract colors.\nInclude a map layer for the roads.\n\n\nCodeggplot() +\n    geom_sf(data = crashes_per_tract_geo, aes(fill = n), color = \"white\") +\n    geom_sf(data = roads_sub, color = \"gray40\", linewidth = 0.2) +\n    scale_fill_gradientn(colors = c(\"white\", \"orange\", \"red\")) +\n    labs(\n        title = \"Pedestrian and Bike Crashes in St. Paul\",\n        fill = \"Crashes\"\n    ) +\n    theme_void()\n\n\n\n\n\n\n\nThe tracts with the most recorded pedestrian and bike crashes are concentrated in a smaller number of parts of St. Paul rather than being evenly distributed across the city.",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2569,7 +2569,7 @@
     "text": "9 Crash Locations\nCreate one map that shows crash locations as points and colors census tracts by one different census variable. Write one sentence about the patterns you notice; interpret your findings in the data context.\n\nUse scale_fill_gradientn() to set up a color scale for the census tract colors.\nInclude a layer for the roads.\n\n\nCodeggplot() +\n    geom_sf(data = census2020_sub, aes(fill = medianIncome), color = \"white\") +\n    geom_sf(data = roads_sub, color = \"gray50\", linewidth = 0.2) +\n    geom_sf(data = crashes, color = \"black\", size = 0.7, alpha = 0.6) +\n    scale_fill_gradientn(colors = c(\"lightyellow\", \"gold\", \"darkgreen\")) +\n    labs(\n        title = \"Crash Locations and Median Household Income\",\n        fill = \"Median income\") +\n    theme_void()\n\n\n\n\n\n\n\nCrash locations appear in tracts with a range of median household incomes, so the map does not suggest that income alone explains where crashes occur.",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2580,7 +2580,7 @@
     "text": "10 Number of Crashes and Census Data\nCreate two other visuals (that are not maps) showing the relationships between the number of crashes and census data. Write one sentence about the patterns you notice; interpret your findings in the data context.\n\nCodeggplot(crashes_per_tract_geo, aes(x = medianIncome, y = n)) +\n    geom_point() +\n    geom_smooth(method = \"lm\", se = FALSE) +\n    labs(\n        title = \"Crashes and Median Household Income\",\n        x = \"Median household income\",\n        y = \"Number of crashes\")\n\n\n\n\n\n\nCodeggplot(crashes_per_tract_geo, aes(x = medianAge, y = n)) +\n    geom_point() +\n    geom_smooth(method = \"lm\", se = FALSE) +\n    labs(\n        title = \"Crashes and Median Age\",\n        x = \"Median age\",\n        y = \"Number of crashes\")\n\n\n\n\n\n\n\nThe points are spread out around both fitted lines, suggesting that neither median income nor median age has a strong simple linear relationship with the number of recorded crashes in a tract.",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2591,7 +2591,7 @@
     "text": "Resources Reflection (required)\nList the resources you used to help with this assignment then write 3-5 sentence reflection on which resources were most helpful in finishing this task.\nResources:\n\nCourse notes on spatial data and advanced maps\n\ntidycensus::get_acs() documentation and variable search\n\nsf documentation for st_transform(), st_crop(), and st_join()\n\n\nReflection:\nThe course spatial-data notes were the most helpful resource because they showed how CRS values and sf objects work together. The tidycensus documentation helped me find median age and identify its ACS variable code. The sf documentation helped me decide which dataset should come first in the spatial join. This assignment helped me understand that a map usually requires several preparation steps before the plotting code.",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P1 Adv Map Viz</span>"
     ]
   },
   {
@@ -2602,7 +2602,7 @@
     "text": "Introduction\nThe US Walkability Index dataset provides relative walkability information for all 2019 census block groups. Through these exercises, we will explore walkability patterns across the United States.\nRequirements:",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
     ]
   },
   {
@@ -2613,7 +2613,7 @@
     "text": "Downloaded data and read it in\nMN plot of walkability (filtering + choropleth)\nsave filtered dataset as R Data file\nGet US county boundaries, transform to have same CRS if necessary\nSpatial join (order matters), Weighted mean and SD by county\nCounty-level map of Average Walkability of a state of choice\nCounty-level map of SD in Walkability of a state of choice\nScatterplot of SD and Average Walkability overall\nScatterplot of SD and Average Walkability faceted by state\nInsight sentences about graphic",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
     ]
   },
   {
@@ -2624,7 +2624,7 @@
     "text": "1 Donwload & Read Data\nGo to DATA.GOV, search for “walkability index”, and download the US Walkability Index dataset (the Zip file called WalkabilityIndex.zip). Unzip this file within the data/raw folder of this homework.\nRead in the dataset with st_read() by providing a relative path to the WalkabilityIndex/Natl_WI.gdb folder (as opposed to a file within that folder). This will take a few seconds. You should see a message using driver OpenFileGDB during this process.\n\nCodewalk_index &lt;- st_read(\"data/raw/Natl_WI.gdb\", quiet = TRUE)",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
     ]
   },
   {
@@ -2635,7 +2635,7 @@
     "text": "2 MN Walkability\nLet’s first get a sense for the data by making a map of walkability indices for Minnesota. You will first need to filter the walk_index dataset by using the STATEFP variable. STATEFP contains the state’s FIPS code which is \"27\" for Minnesota. The NatWalkInd variable contains the walkability indices. Save this smaller dataset in a data/processed folder as walk_index_mn.RData, which is an R Data file.\n\nCodewalk_index_mn &lt;- walk_index |&gt;\n    filter(STATEFP == \"27\")\n\nsave(walk_index_mn, file = 'data/processed/walk_index_mn.RData')\n\n\n\nCodeload('data/processed/walk_index_mn.RData')\n\n# Plot walkability data for MN\nggplot(walk_index_mn) +\n    geom_sf(aes(fill = NatWalkInd), color = NA) +\n    scale_fill_viridis_c() +\n    labs(\n        title = \"Walkability in Minnesota\",\n        fill = \"Walkability\"\n    ) +\n    theme_void()",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
     ]
   },
   {
@@ -2646,7 +2646,7 @@
     "text": "3 US County Boundaries\nWe will start setting up to do a nationwide exploration of walkability. Use the us_counties() function within the USAboundaries package to obtain the most current low resolution county boundaries for all US counties. (Look up the documentation for this function to see how to structure the arguments.)\nIf needed, transform all_us_counties to have the same CRS as the Walkability Index dataset.\n\nCodeall_us_counties &lt;- USAboundaries::us_counties(resolution = \"low\")\nall_us_counties &lt;- st_transform(all_us_counties, st_crs(walk_index))",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
     ]
   },
   {
@@ -2657,7 +2657,7 @@
     "text": "4 Join Walkability & Boundaries\nUse st_join() within the sf package to insert walkability information into the all_us_counties dataset. Because the walkability information is available over regions that are smaller than counties, this join will merge in multiple regions of walkability information for each county.\nAfter the join, summarize the walkability index within each county with the weighted mean and weighted standard deviation, where the weights are given by the Shape_Area variable.\nBackground information about weighted summary measures: In an ordinary (unweighted) mean and standard deviation, each observation gets a weight of 1–that is, every observation contributes equally to the calculation. We want to compute a weighted measure because the regions within a county have different areas.\nTechinical implementation: You can install the Hmisc package and use the following:\n\nHmisc::wtd.mean(x, weights)\n\nHmisc::wtd.var(x, weights)\n\nThis computes a weighted variance–you’ll need to take the square root after this.\n\n\n\nNote: DON’T add library(Hmisc) to your package loading code chunk. Hmisc contains a function called summarize() that will conflict with dplyr::summarize().\nIn both functions, x represents the vector of numerical entries you want to summarize, and weights is a vector of the same length as x that gives the weight for each entry of x.\n\nCode# Use st_join to merge county boundaries and regions where we have walkability index data\nall_us_counties_walk_index &lt;- st_join(all_us_counties, walk_index)\n\n# Compute the weighted mean and SD using Shape_Area as the weight\nall_us_counties_walk_index_summ &lt;- all_us_counties_walk_index |&gt;\n    filter(!is.na(NatWalkInd), !is.na(Shape_Area)) |&gt;\n    group_by(state_abbr, name) |&gt;\n    summarize(\n        avg_walk = weighted.mean(NatWalkInd, Shape_Area),\n        sd_walk = sqrt(weighted.mean((NatWalkInd - avg_walk)^2, Shape_Area)),\n        .groups = \"drop\"\n    )",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
     ]
   },
   {
@@ -2668,7 +2668,7 @@
     "text": "5 County Average Walkability\nPick one state. For this state, make a map that allows you to see average walkability within a county and a map that allows you to see the variability in walkability across a county. (The goal of this part is to get a sense of the county-level walkability data before zooming out to do a nationwide exploration.)\n\nCode# Filter down to one state and make maps\nmn_county_walk &lt;- all_us_counties_walk_index_summ |&gt;\n    filter(state_abbr == \"MN\")\n\nggplot(mn_county_walk) +\n    geom_sf(aes(fill = avg_walk)) +\n    scale_fill_viridis_c() +\n    labs(\n        title = \"Average Walkability by Minnesota County\",\n        fill = \"Average\"\n    ) +\n    theme_void()\n\n\n\n\n\n\nCodeggplot(mn_county_walk) +\n    geom_sf(aes(fill = sd_walk)) +\n    scale_fill_viridis_c() +\n    labs(\n        title = \"Variation in Walkability by Minnesota County\",\n        fill = \"SD\"\n    ) +\n    theme_void()",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
     ]
   },
   {
@@ -2679,7 +2679,7 @@
     "text": "6 Walkability Variability vs Average\nMake plots (not maps) that allow you to explore if there is a relationship between the variability in walkability in a county and the average level of walkability in a county. One plot should depict the United States as a whole, and a second plot should break down this relationship across states. Summarize your findings and what you would be curious to explore next based on your explorations.\n\nCode# Plots for the US and by states\nggplot(all_us_counties_walk_index_summ, aes(x = avg_walk, y = sd_walk)) +\n    geom_point(alpha = 0.4) +\n    labs(\n        title = \"Average and Variation in County Walkability\",\n        x = \"Average walkability\",\n        y = \"SD of walkability\"\n    )\n\n\n\n\n\n\nCodeggplot(all_us_counties_walk_index_summ, aes(x = avg_walk, y = sd_walk)) +\n    geom_point(size = 0.7, alpha = 0.5) +\n    facet_wrap(~state_abbr) +\n    labs(\n        title = \"County Walkability within Each State\",\n        x = \"Average walkability\",\n        y = \"SD of walkability\"\n    )\n\n\n\n\n\n\n\n\nCounties with similar average walkability can still have different amounts of variation, showing that a county average can hide differences among its block groups. The faceted plot also suggests that the relationship is not identical in every state. I would next explore whether population density or urbanization explains these state and county differences.",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
     ]
   },
   {
@@ -2690,7 +2690,7 @@
     "text": "Resources Reflection (required)\nList the resources you used to help with this assignment then write 3-5 sentence reflection on which resources were most helpful in finishing this task.\nResources:\n\nHomework instructions and course spatial-data notes\nEPA National Walkability Index documentation\n\nsf::st_join() and USAboundaries::us_counties() documentation\n\nReflection:\nThe course notes were most helpful for understanding why both spatial datasets need the same CRS before a join. The EPA documentation helped me understand that the walkability observations are smaller than counties. The st_join() documentation clarified why one county can match many block groups. This assignment helped me practice turning detailed spatial data into county summaries and comparing both the average and the variation.",
     "crumbs": [
       "Homework 03",
-      "<span class='chapter-number'>11</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>HW03-P2 Adv Map Viz</span>"
     ]
   },
   {
@@ -2701,7 +2701,7 @@
     "text": "Add content here",
     "crumbs": [
       "In-Class Activities",
-      "<span class='chapter-number'>13</span>  <span class='chapter-title'>ICA Sample 1</span>"
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>ICA Sample 1</span>"
     ]
   },
   {
@@ -2712,7 +2712,7 @@
     "text": "Add content here",
     "crumbs": [
       "In-Class Activities",
-      "<span class='chapter-number'>14</span>  <span class='chapter-title'>ICA Sample 2</span>"
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>ICA Sample 2</span>"
     ]
   },
   {
@@ -2723,7 +2723,7 @@
     "text": "Add content here",
     "crumbs": [
       "Extras",
-      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Extra Sample 1</span>"
+      "<span class='chapter-number'>26</span>  <span class='chapter-title'>Extra Sample 1</span>"
     ]
   },
   {
@@ -2734,7 +2734,40 @@
     "text": "Add content here",
     "crumbs": [
       "Extras",
-      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Extra Sample 2</span>"
+      "<span class='chapter-number'>27</span>  <span class='chapter-title'>Extra Sample 2</span>"
+    ]
+  },
+  {
+    "objectID": "pvj/pvj-01.html#data",
+    "href": "pvj/pvj-01.html#data",
+    "title": "Personal Visualization Journey",
+    "section": "Data",
+    "text": "Data\nI recorded the amount of time I spent on homework for each course. On Monday, I forgot to clock out after a one-hour class period, so that hour is included in the four-hour Monday total.\n\nCodelibrary(tidyverse)\n\nhomework &lt;- read_csv(\"homework_time.csv\", show_col_types = FALSE)\n\nhomework &lt;- homework %&gt;%\n  mutate(day = factor(day,\n    levels = c(\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\")\n  ))",
+    "crumbs": [
+      "Personal Viz Journey",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Personal Visualization Journey</span>"
+    ]
+  },
+  {
+    "objectID": "pvj/pvj-01.html#initial-visualization",
+    "href": "pvj/pvj-01.html#initial-visualization",
+    "title": "Personal Visualization Journey",
+    "section": "Initial visualization",
+    "text": "Initial visualization\n\nCodepvj_plot &lt;- ggplot(homework, aes(x = day, y = homework_hours, fill = course)) +\n  geom_col() +\n  labs(\n    title = \"Most of my homework happens early in the week\",\n    subtitle = \"Time spent on homework by day and course\",\n    x = NULL,\n    y = \"Homework time (hours)\",\n    fill = \"Course\",\n    caption = \"One week of personally recorded data\"\n  ) +\n  theme_classic()\n\npvj_plot\n\n\n\n\n\n\nCodeggsave(\"Xingyuan-Xu-PVJ-Initial.png\", pvj_plot, width = 8, height = 5)\n\n\nMonday has the most homework time, followed by Tuesday and Wednesday. I spend much less time on homework later in the week.",
+    "crumbs": [
+      "Personal Viz Journey",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Personal Visualization Journey</span>"
+    ]
+  },
+  {
+    "objectID": "pvj/pvj-01.html#revision",
+    "href": "pvj/pvj-01.html#revision",
+    "title": "Personal Visualization Journey",
+    "section": "Revision",
+    "text": "Revision\nFor the revision, Doreen suggested adding when the data was recorded, and Jason suggested adding the author and source. I also used a colorblind-friendly palette and added each day’s total above its bar.\n\nCodedaily_totals &lt;- homework %&gt;%\n  group_by(day) %&gt;%\n  summarize(total = sum(homework_hours))\n\npvj_revision &lt;- ggplot(homework, aes(x = day, y = homework_hours, fill = course)) +\n  geom_col() +\n  geom_text(\n    data = daily_totals,\n    aes(x = day, y = total, label = paste0(total, \" h\")),\n    inherit.aes = FALSE,\n    vjust = -0.4\n  ) +\n   scale_fill_viridis_d() +\n  labs(\n    title = \"Most of my homework happens early in the week\",\n    subtitle = \"Homework time by day and course, November 2–8, 2026\",\n    x = NULL,\n    y = \"Homework time (hours)\",\n    fill = \"Course\",\n    caption = \"Author: Ciara Xu | Source: Personal homework log\"\n  ) +\n  expand_limits(y = max(daily_totals$total) + 0.4) +\n  theme_classic()\n\npvj_revision\n\n\n\n\n\n\nCodeggsave(\"Ciara-Xu-PVJ-Revised.png\", pvj_revision, width = 8, height = 5)",
+    "crumbs": [
+      "Personal Viz Journey",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Personal Visualization Journey</span>"
     ]
   }
 ]

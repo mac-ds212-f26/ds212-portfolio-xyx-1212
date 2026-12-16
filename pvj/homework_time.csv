@@ -1,0 +1,29 @@
+date,day,course,homework_hours
+2026-10-26,Monday,Data Science,1
+2026-10-26,Monday,Discrete Math,1
+2026-10-26,Monday,Psychology for Sustainability,0.5
+2026-10-26,Monday,Calculus 2,1.5
+2026-10-27,Tuesday,Data Science,0.75
+2026-10-27,Tuesday,Discrete Math,1
+2026-10-27,Tuesday,Psychology for Sustainability,0.5
+2026-10-27,Tuesday,Calculus 2,0.75
+2026-10-28,Wednesday,Data Science,0.5
+2026-10-28,Wednesday,Discrete Math,0.75
+2026-10-28,Wednesday,Psychology for Sustainability,0.5
+2026-10-28,Wednesday,Calculus 2,1.25
+2026-10-29,Thursday,Data Science,0.25
+2026-10-29,Thursday,Discrete Math,0.25
+2026-10-29,Thursday,Psychology for Sustainability,0
+2026-10-29,Thursday,Calculus 2,0.5
+2026-10-30,Friday,Data Science,0
+2026-10-30,Friday,Discrete Math,0.25
+2026-10-30,Friday,Psychology for Sustainability,0.25
+2026-10-30,Friday,Calculus 2,0
+2026-10-31,Saturday,Data Science,0.25
+2026-10-31,Saturday,Discrete Math,0.25
+2026-10-31,Saturday,Psychology for Sustainability,0.25
+2026-10-31,Saturday,Calculus 2,0.25
+2026-11-01,Sunday,Data Science,0.25
+2026-11-01,Sunday,Discrete Math,0.5
+2026-11-01,Sunday,Psychology for Sustainability,0.25
+2026-11-01,Sunday,Calculus 2,0.5
