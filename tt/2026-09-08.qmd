@@ -36,13 +36,13 @@ ggplot(
   geom_col(width = 0.60, fill = "lightblue3") +
   scale_x_continuous(expand = expansion(mult = c(0, 0.05))) +
   labs(
-    title = "Pakistan tops the Cappuccino Index",
-    subtitle = "Pakistan's two-cafe estimate was 277 minutes, about 90 more than Qatar's.",
+    title = "Cappuccino Index for the 10 Highest-Ranked Countries",
+    subtitle = "Pakistan leads at 277 minutes of work, about 90 more than Qatar.",
     x = "Working time to afford a small cappuccino (minutes)",
     y = NULL,
-    caption = "Source: James Hoffmann's Cappuccino Index | TidyTuesday, September 8, 2026") +
+    caption = "Chart by Xingyuan Xu | Source: James Hoffmann's Cappuccino Index, TidyTuesday (Sep 8, 2026)") +
   theme_classic() +
   theme(panel.grid.major.x = element_line(color = "grey85"))
 ```
 
-Pakistan has the highest index, at about 277 minutes, followed by Qatar and Djibouti. However, eight of the ten countries shown have fewer than ten cafes in the sample, including just one cafe each for Qatar and Djibouti. India and the Philippines each have eleven. These figures suggest large differences in affordability, but the small samples make the rankings uncertain. They describe the cafes in the dataset and should not be treated as definitive national estimates.
+Pakistan has the highest index, at about 277 minutes, followed by Qatar and Djibouti. Pakistan's index is based on the prices and barista wages reported by two cafés in the dataset. Eight of the ten countries shown have fewer than ten cafes in the sample, including just one cafe each for Qatar and Djibouti. India and the Philippines each have eleven. These figures suggest large differences in affordability, but the small samples make the rankings uncertain. They describe the cafes in the dataset and should not be treated as definitive national estimates.
