@@ -40,7 +40,7 @@ ggplot(
     subtitle = "Pakistan leads at 277 minutes of work, about 90 more than Qatar.",
     x = "Working time to afford a small cappuccino (minutes)",
     y = NULL,
-    caption = "Chart by Xingyuan Xu | Source: James Hoffmann's Cappuccino Index, TidyTuesday (Sep 8, 2026)") +
+    caption = "Chart by Ciara Xu | Source: James Hoffmann's Cappuccino Index, TidyTuesday (Sep 8, 2026)") +
   theme_classic() +
   theme(panel.grid.major.x = element_line(color = "grey85"))
 ```
